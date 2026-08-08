@@ -1,29 +1,22 @@
-# XxonosTowny - Statik Site Paketi
+# XxonosTowny — Özgün Site Paketi
 
-Bu paket XxonosTowny için hazırlanmış basit, statik bir site içerir: ana sayfa, kurallar ve canlı harita sayfası. Kayıt/giriş örneği istemci tarafında (localStorage) çalışır. Gerçek kullanıcı doğrulaması isterseniz sunucu tarafı (backend) ekleyebilir veya Discord/OAuth ile entegre edebiliriz.
+Bu repo XxonosTowny için Adalces havasını anımsatan ama tamamen özgün bir tasarımla hazırlanmış statik site içerir.
 
-Özellikler
-- Anasayfa: Tanıtım, sunucu IP gösterimi, kayıt/giriş formu (localStorage).
-- Kurallar: Net ve kısa maddeler.
-- Canlı Harita: Dynmap iframe gömme; Dynmap URL'sini siteye ekleyebilirsiniz.
-- Responsive, basit stil.
+İçerik
+- index.html — Ana sayfa, kayıt/giriş (localStorage), sunucu bilgisi
+- rules.html — Kurallar
+- map.html — Dynmap yerleştirme sayfası
+- css/site.css — Stil
+- js/site.js — Basit etkileşimler (kayıt, dynmap embed)
 
-Hızlı kurulum
-1. Dosyaları bir web sunucusuna kopyalayın (ör. GitHub Pages, Netlify, Vercel).
-2. Eğer GitHub Pages kullanacaksanız, repo'yu oluşturup `index.html` ana dizine koyun ve Pages'i etkinleştirin.
+Hızlı Deploy
+1. GitHub Pages: Settings → Pages → Branch: main, Folder: root → Save
+2. Site yayına geçecek: https://hepyupn-ops.github.io/XxonosTowny
 
-Dynmap (Canlı Harita) Ayarı
-- map.html sayfasında veya siteyi dağıttıktan sonra kullanıcılar/administrator, map sayfasındaki alanı kullanarak Dynmap URL'sini girip kaydedebilir.
-- Preferans: Dynmap'inizin tam erişilebilir URL'sini (https://... ) öğrenin ve map.html içindeki iframe src'sini veya site yöneticisi panelini bu URL ile güncelleyin.
+Notlar
+- Kayıt/giriş şu an localStorage ile çalışır. İstersen backend ile kullanıcı doğrulama ekleyebilirim.
+- Dynmap URL'sini map.html üzerinde girip "Ayarla" dedikten sonra iframe içine gömer.
+- Tasarımı Adalces ruhunu çağrıştıracak şekilde canlı ve topluluk odaklı tuttum, ancak içerik ve görseller tamamen özgün.
 
-Sunucu bilgileri (gösterim)
-- Sunucu adı: XxonosTowny
-- Sunucu IP: XxonosTowny.aternos.me
-
-Notlar ve ileri adımlar
-- Şu an kayıtlar client-side (localStorage). Gerçek kayıt/veritabanı ve doğrulama isterseniz, backend (Node/Express, PHP vb.) ya da Discord OAuth entegrasyonu ekleyebilirim.
-- Dynmap URL'niz hazır olduğunda, bana URL verin ben map sayfasını gömülü hâle getirip canlı konumu doğrudan göstereyim.
-- GitHub Pages'a push etmemi isterseniz repo owner/name verin; ben dosyaları yükleyip size yayın linkini veririm.
-
-İletişim / Destek
-- Hazır olduğunuzda Dynmap URL'sini veya GitHub repo bilgilerini gönderin — ben güncellemeleri yapıp siteyi canlıya alayım.
+İleri adımlar
+- Özel logo, Discord entegrasyonu, kullanıcı hesapları ve sunucu doğrulaması ekleyebilirim.

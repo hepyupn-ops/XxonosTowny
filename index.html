@@ -3,65 +3,101 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>XxonosTowny</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>XxonosTowny — Keşfet & Kur</title>
+  <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <h1 class="site-title">XxonosTowny</h1>
-      <nav class="main-nav">
-        <a href="index.html">Anasayfa</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">XxonosTowny</a>
+      <nav class="nav">
+        <a href="index.html">Ana Sayfa</a>
         <a href="rules.html">Kurallar</a>
         <a href="map.html">Canlı Harita</a>
+        <a href="#register" id="joinBtn">Kayıt / Giriş</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <h2>Gerçek harita, gerçek macera</h2>
-      <p class="lead">
-        Gerçek dünyanın haritası üzerinde şehirler kur, toprak claim'le, ittifaklar kur ve ticaretle zenginleş. 
-        İster premium ister cracked ol — yeter ki oyun içi nick'in ile site nick'in aynı olsun.
-      </p>
-      <p><strong>Sunucu IP:</strong> <code>XxonosTowny.aternos.me</code></p>
-      <p class="muted">Sunucu şu anda yapım aşamasında. Siteye kayıt olup topluluğa katıl — hazırlık sürecinde seni de bekleriz!</p>
-      <a class="btn primary" href="#register">Hemen Kayıt Ol</a>
-      <a class="btn" href="map.html">Canlı Haritayı Gör</a>
-    </section>
+      <div class="wrap hero-inner">
+        <div class="hero-left">
+          <h1>Gerçek harita, canlı topluluk — kendi medeniyetini kur.</h1>
+          <p class="lead">XxonosTowny, strateji, diplomasi ve topluluk odaklı Towny deneyimi sunar. Hem premium hem cracked oyunculara açık; oyun içi nick ile kayıt olun.</p>
 
-    <section id="register" class="card">
-      <h3>Siteye Kayıt / Giriş</h3>
-      <p>Kayıt ve giriş sadece oyun içi nick ile çalışır. Hem premium hem cracked kabul edilir. (Doğrulama gerekirse yetkili /verify isteyebilir.)</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#register">Hemen Kayıt Ol</a>
+            <a class="btn ghost" href="map.html">Haritayı Gör</a>
+          </div>
 
-      <div class="form-row">
-        <input id="nick" type="text" placeholder="Minecraft nick (oyun içi adınız)" />
-        <button id="registerBtn" class="btn primary">Kayıt Ol</button>
-        <button id="loginBtn" class="btn">Giriş Yap</button>
+          <ul class="features">
+            <li>Towny tabanlı toprak yönetimi</li>
+            <li>Ekonomi ve pazar sistemi</li>
+            <li>Topluluk etkinlikleri ve turnuvalar</li>
+          </ul>
+        </div>
+        <div class="hero-right">
+          <div class="card stat">
+            <h3>Sunucu</h3>
+            <p class="mono">XxonosTowny.aternos.me</p>
+            <p class="small">Yapım aşamasında — kaydol, hazırlıklara katıl.</p>
+          </div>
+
+          <div class="card register" id="register">
+            <h3>Kayıt / Giriş</h3>
+            <p class="small">Oyun içi nick ile kayıt ol — veriler tarayıcıda saklanır (isteğe bağlı backend eklenebilir).</p>
+            <input id="nick" type="text" placeholder="Minecraft nick" aria-label="Minecraft nick" />
+            <div class="row">
+              <button id="registerBtn" class="btn primary">Kayıt Ol</button>
+              <button id="loginBtn" class="btn ghost">Giriş Yap</button>
+            </div>
+            <p id="regMsg" class="small muted"></p>
+            <ul id="players" class="players"></ul>
+          </div>
+
+        </div>
       </div>
-      <p id="formMsg" class="muted"></p>
-
-      <h4>Kayıtlı Oyuncular</h4>
-      <ul id="playersList" class="players-list"></ul>
     </section>
 
-    <section class="card">
-      <h3>Hızlı Notlar</h3>
-      <ul>
-        <li>Site nick'i ile oyun içi nickiniz aynı olmalı.</li>
-        <li>Hile/bug kullanımı yasaktır. Kurallar sayfasına bakın.</li>
-        <li>Harita için Dynmap URL'niz hazır olduğunda <em>Canlı Harita</em> sayfasını güncelleyin.</li>
-      </ul>
+    <section class="about wrap">
+      <h2>Neden XxonosTowny?</h2>
+      <p class="lead">Adalces ruhunu hissettiren canlı topluluk deneyimini önemsiyoruz — fakat tüm içerik ve stil özgün, kopya değil. Dostane, rekabetçi ve yaratıcı oynanışı teşvik ediyoruz.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Topluluk</h4>
+          <p>Etkinlikler, yarışmalar ve ortak projeler ile birlikte oynamayı teşvik ediyoruz.</p>
+        </div>
+        <div class="card">
+          <h4>Adil Oyun</h4>
+          <p>Hile ve exploit yasaktır. Kurallar net ve şeffaftır.</p>
+        </div>
+        <div class="card">
+          <h4>Harita & Keşif</h4>
+          <p>Gerçek dünya haritası üzerinde claim'ler, strateji ve ekonomi.</p>
+        </div>
+      </div>
     </section>
+
+    <section class="wrap map-preview">
+      <h2>Canlı Harita Örneği</h2>
+      <p class="small">Dynmap URL'n hazır olduğunda buraya gömebiliriz — şu an yer tutucu gösteriliyor.</p>
+      <div class="map-placeholder">Harita Yer Tutucu</div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> XxonosTowny · Sunucu: XxonosTowny.aternos.me</p>
+    <div class="wrap">
+      <div>© <span id="year"></span> XxonosTowny</div>
+      <div class="links">
+        <a href="rules.html">Kurallar</a>
+        <a href="#">Discord (yakında)</a>
+      </div>
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
