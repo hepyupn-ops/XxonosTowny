@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XxonosTowny - Canlı Harita</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">XxonosTowny</h1>
+      <nav class="main-nav">
+        <a href="index.html">Anasayfa</a>
+        <a href="rules.html">Kurallar</a>
+        <a href="map.html">Canlı Harita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Canlı Harita (Dynmap)</h2>
+      <p>Haritayı görmek için sunucunuzun Dynmap bağlantısını aşağıdaki alana girin veya site yöneticisinin yerleştireceği URL'yi bekleyin.</p>
+
+      <div class="form-row">
+        <input id="dynmapUrl" type="text" placeholder="Dynmap URL (ör. https://harita.example.com/)" />
+        <button id="setDynmap" class="btn primary">Ayarla</button>
+      </div>
+      <p class="muted">Not: Eğer Dynmap URL'niz hazırsa buraya ekleyin; değilse yöneticiler URL'yi siteye koyacaktır.</p>
+
+      <div id="mapWrap" class="map-wrap">
+        <!-- iframe src güncellenecek -->
+        <iframe id="dynmapFrame" src="" title="Dynmap görüntüleyici"></iframe>
+      </div>
+
+      <h4>Kısa Rehber</h4>
+      <ul>
+        <li>Kasaba sınırlarını görmek için katmanlardan "Towny / Claims / Boundaries" aktif olsun.</li>
+        <li>Oyuncuları takip etmek için haritanın arama kutusuna oyun içi nick yazın — site nick'i ile aynıysa çalışır.</li>
+        <li>Harita güncellenmiyorsa sayfayı yenileyin veya yetkiliye bildirin.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> XxonosTowny</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

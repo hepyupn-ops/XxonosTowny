@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XxonosTowny</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">XxonosTowny</h1>
+      <nav class="main-nav">
+        <a href="index.html">Anasayfa</a>
+        <a href="rules.html">Kurallar</a>
+        <a href="map.html">Canlı Harita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Gerçek harita, gerçek macera</h2>
+      <p class="lead">
+        Gerçek dünyanın haritası üzerinde şehirler kur, toprak claim'le, ittifaklar kur ve ticaretle zenginleş. 
+        İster premium ister cracked ol — yeter ki oyun içi nick'in ile site nick'in aynı olsun.
+      </p>
+      <p><strong>Sunucu IP:</strong> <code>XxonosTowny.aternos.me</code></p>
+      <p class="muted">Sunucu şu anda yapım aşamasında. Siteye kayıt olup topluluğa katıl — hazırlık sürecinde seni de bekleriz!</p>
+      <a class="btn primary" href="#register">Hemen Kayıt Ol</a>
+      <a class="btn" href="map.html">Canlı Haritayı Gör</a>
+    </section>
+
+    <section id="register" class="card">
+      <h3>Siteye Kayıt / Giriş</h3>
+      <p>Kayıt ve giriş sadece oyun içi nick ile çalışır. Hem premium hem cracked kabul edilir. (Doğrulama gerekirse yetkili /verify isteyebilir.)</p>
+
+      <div class="form-row">
+        <input id="nick" type="text" placeholder="Minecraft nick (oyun içi adınız)" />
+        <button id="registerBtn" class="btn primary">Kayıt Ol</button>
+        <button id="loginBtn" class="btn">Giriş Yap</button>
+      </div>
+      <p id="formMsg" class="muted"></p>
+
+      <h4>Kayıtlı Oyuncular</h4>
+      <ul id="playersList" class="players-list"></ul>
+    </section>
+
+    <section class="card">
+      <h3>Hızlı Notlar</h3>
+      <ul>
+        <li>Site nick'i ile oyun içi nickiniz aynı olmalı.</li>
+        <li>Hile/bug kullanımı yasaktır. Kurallar sayfasına bakın.</li>
+        <li>Harita için Dynmap URL'niz hazır olduğunda <em>Canlı Harita</em> sayfasını güncelleyin.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> XxonosTowny · Sunucu: XxonosTowny.aternos.me</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
