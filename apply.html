@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Başvuru / Whitelist — XxonosTowny</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">XxonosTowny</a>
+      <nav class="nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="rules.html">Kurallar</a>
+        <a href="map.html">Canlı Harita</a>
+        <a href="gallery.html">Galeri</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Whitelist Başvurusu</h1>
+    <p class="lead">Sunucu yapım aşamasında; başvurular manuel olarak incelenir. Şu an başvurular tarayıcı tarafında saklanır. İleride Discord/onay akışı ekleyebiliriz.</p>
+
+    <form id="applyForm" class="card">
+      <label>Oyun içi nick<br><input id="appNick" type="text" required /></label>
+      <label>Kaç yaşındasın? (18+ önerilir)<br><input id="appAge" type="number" min="13" /></label>
+      <label>Kendinden ve oyun deneyiminden kısaca bahset<br><textarea id="appBio" rows="4"></textarea></label>
+      <div style="margin-top:12px"><button id="submitApp" class="btn primary">Başvuruyu Gönder</button> <button id="clearApps" type="button" class="btn ghost">Tüm Başvuruları Temizle</button></div>
+    </form>
+
+    <section style="margin-top:18px">
+      <h2>Gönderilen Başvurular</h2>
+      <ul id="appsList" class="players"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© <span id="year"></span> XxonosTowny</div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const KEY = 'xxonos_apps_v1';
+      const form = document.getElementById('applyForm');
+      const nick = document.getElementById('appNick');
+      const age = document.getElementById('appAge');
+      const bio = document.getElementById('appBio');
+      const list = document.getElementById('appsList');
+      const clearBtn = document.getElementById('clearApps');
+
+      function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){return [];} }
+      function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+      function render(){ const arr = load(); list.innerHTML=''; if(arr.length===0){ list.innerHTML='<li class="small">Henüz başvuru yok.</li>'; return;} arr.forEach(a=>{ const li=document.createElement('li'); li.textContent = a.nick + ' — ' + (a.age||'') + ' — ' + a.bio; const btn=document.createElement('button'); btn.className='btn ghost'; btn.textContent='Sil'; btn.onclick=()=>{ const f = load().filter(x=>x.id!==a.id); save(f); render(); }; li.appendChild(btn); list.appendChild(li); }); }
+
+      form.addEventListener('submit', (e)=>{ e.preventDefault(); const n=nick.value.trim(); if(!n){ alert('Nick girin'); return;} const arr = load(); arr.unshift({ id: Date.now().toString(36), nick: n, age: age.value, bio: bio.value }); save(arr); render(); form.reset(); alert('Başvurunuz kaydedildi (local).'); });
+      clearBtn.addEventListener('click', ()=>{ if(confirm('Tüm başvuruları silmek istiyor musunuz?')){ localStorage.removeItem(KEY); render(); }});
+      render(); document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

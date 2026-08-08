@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Galeri — XxonosTowny</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">XxonosTowny</a>
+      <nav class="nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="rules.html">Kurallar</a>
+        <a href="map.html">Canlı Harita</a>
+        <a href="apply.html">Başvuru</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Galeri</h1>
+    <p class="lead">Topluluk yapılarından seçmeler. Yeni görseller eklemek için repo'ya pull request atabilir veya bana gönder.</p>
+
+    <div class="cards">
+      <div class="card"><img src="https://picsum.photos/seed/1/800/400" alt="Build 1" style="width:100%;border-radius:8px" /><p class="small">Örnek yapı 1</p></div>
+      <div class="card"><img src="https://picsum.photos/seed/2/800/400" alt="Build 2" style="width:100%;border-radius:8px" /><p class="small">Örnek yapı 2</p></div>
+      <div class="card"><img src="https://picsum.photos/seed/3/800/400" alt="Build 3" style="width:100%;border-radius:8px" /><p class="small">Örnek yapı 3</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© <span id="year"></span> XxonosTowny</div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
